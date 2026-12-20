@@ -1,194 +1,51 @@
-import Link from 'next/link'
-import { approvedCheckout } from './studio/checkout'
+import React from 'react';
+import type { Metadata } from 'next';
 
-const CSS = `
-  .s{--bone:#F2EFE7;--ink:#10161C;--ink-soft:rgba(16,22,28,.56);--hairline:rgba(16,22,28,.14);--gold:#B7A681;--ghost:rgba(16,22,28,.30)}
-  .s{background:var(--bone);color:var(--ink);font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;-webkit-font-smoothing:antialiased;min-height:100vh}
-  .s *{margin:0;padding:0;box-sizing:border-box}
-  .s .grain{position:fixed;inset:-50%;z-index:60;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");opacity:.05}
-  .s .mono-label{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--ink-soft)}
-  .s a{color:inherit}
+const title = 'SHWCASE | Business tools for independent creators';
+const description = 'Practical tools to pitch brands, price your work, and run the deal from first DM to final payment.';
+export const metadata: Metadata = {title,description,openGraph:{title,description,url:'https://www.shwcase.app/',siteName:'SHWCASE',type:'website',images:[{url:'/og-cover.png',width:1200,height:630,alt:'SHWCASE'}]},twitter:{card:'summary_large_image',title,description,images:['/og-cover.png']}};
 
-  .s nav{display:flex;justify-content:space-between;align-items:baseline;padding:26px 28px;max-width:1120px;margin:0 auto}
-  .s .wordmark{font-size:22px;font-weight:500;letter-spacing:.01em}
-  .s nav .right{display:flex;align-items:center;gap:14px}
-  .s .ring{display:inline-block;width:11px;height:11px;border:1.5px solid var(--gold);border-radius:50%}
-  @media (max-width:560px){.s nav .right .mono-label{display:none}}
+const cherry = '/studio-cherry.jpg';
+const pitch = '/studio-sample-pitch.webp';
+const quote = '/studio-sample-quote.webp';
+const CSS = `.sh-home{min-height:100vh;--paper:#f2efe7;--ink:#16171a;--muted:#55534d;--line:#cfc8bb;--gold:#f5c94c;--mono:ui-monospace,Menlo,Consolas,monospace;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.5;overflow:hidden}
+.sh-home *{box-sizing:border-box}.sh-home h1,.sh-home h2,.sh-home h3,.sh-home p,.sh-home figure{margin:0}.sh-home a{color:inherit;text-decoration:none}.sh-home a:focus-visible{outline:3px solid #8a5800;outline-offset:3px}.sh-home-review{background:#e1dbcf;color:#3b3933;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px clamp(16px,4vw,44px);font:600 9px/1.4 var(--mono);letter-spacing:.08em}.sh-home-mast{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px clamp(16px,4vw,44px);border-bottom:1px solid var(--line)}.sh-home-logo{display:inline-flex;align-items:center;gap:9px;font-weight:850;font-size:17px;letter-spacing:.06em;min-height:44px}.sh-home-logo i{width:14px;height:14px;border:1.5px solid currentColor;display:inline-block;transform:rotate(-12deg);position:relative}.sh-home-logo i:before{content:'';position:absolute;left:2px;top:5px;width:9px;border-top:1.5px solid currentColor;transform:rotate(-42deg)}.sh-home-mast nav,.sh-home-foot div{display:flex;flex-wrap:wrap;gap:0 18px;align-items:center}.sh-home-mast nav a,.sh-home-foot div a{display:grid;align-items:center;min-height:44px;font-size:13px}.sh-home-mast nav a:hover,.sh-home-foot a:hover{text-decoration:underline;text-underline-offset:3px}
+.sh-home-hero{padding:clamp(30px,6vw,76px) clamp(16px,4vw,44px) 35px;display:grid;grid-template-columns:1fr;gap:30px}.sh-home-kicker{display:flex;align-items:center;gap:9px;font:600 10px/1.4 var(--mono);letter-spacing:.10em}.sh-home-kicker i{height:8px;width:8px;background:#b0780e;border-radius:50%;display:inline-block;flex-shrink:0}.sh-home h1,.sh-home h2{font-family:Georgia,serif;font-weight:400;letter-spacing:-.068em;line-height:.98}.sh-home-hero h1{font-size:clamp(52px,9.1vw,108px);margin:17px 0 16px}.sh-home-hero h1 em{font-weight:400;color:#4b4942}.sh-home-deck{max-width:370px;color:var(--muted);margin-bottom:21px!important}.sh-home-action{display:inline-flex;align-items:center;justify-content:space-between;gap:14px;min-height:46px;padding:9px 13px;border:1px solid currentColor;font-size:13px;font-weight:700}.sh-home-action:hover{background:#e8dfcb}.sh-home-action-main{color:#16171a!important;background:var(--gold);border-color:#16171a}.sh-home-action-main:hover{background:#ffdb6e}.sh-home-photo{position:relative;aspect-ratio:1.34;overflow:hidden;background:#311315}.sh-home-photo img{width:100%;height:100%;object-fit:cover;display:block}.sh-home-photo span{position:absolute;top:12px;left:12px;background:#151518;color:#f4efe7;padding:6px 8px;font:600 9px var(--mono);letter-spacing:.09em}.sh-home-herofigure figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:3px 8px;font:600 9px/1.5 var(--mono);letter-spacing:.08em;color:#3a3934;padding-top:10px}
+.sh-home-product{background:var(--ink);color:var(--paper);padding:clamp(28px,5vw,60px) clamp(16px,4vw,44px);display:grid;grid-template-columns:1fr;gap:28px}.sh-home-product .sh-home-kicker i{background:var(--gold)}.sh-home-product h2,.sh-home-season h2{font-size:clamp(38px,6.8vw,70px);margin:13px 0}.sh-home-product-copy>p:not(.sh-home-kicker){max-width:330px;color:#ccc5b9}.sh-home-price{display:flex;align-items:baseline;gap:11px;flex-wrap:wrap;margin:20px 0 12px}.sh-home-price strong{font:700 15px var(--mono)}.sh-home-price span{font-size:13px;color:#ccc5b9}.sh-home-output{position:relative;min-height:236px;display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:12px;padding:16px 10px 38px;border:1px solid #534d45;background:#242325}.sh-home-output img{width:100%;max-height:375px;min-height:0;object-fit:contain;display:block;box-shadow:0 8px 18px #08080873}.sh-home-output img:nth-child(2){margin-top:18px}.sh-home-output span{position:absolute;bottom:10px;left:10px;font:500 9px/1.4 var(--mono);color:#e0d3bc;letter-spacing:.07em}
+.sh-home-steps{display:grid;grid-template-columns:1fr;border-bottom:1px solid var(--line);padding:0 clamp(16px,4vw,44px)}.sh-home-steps article{padding:18px 0;border-bottom:1px solid var(--line)}.sh-home-steps article:last-child{border:0}.sh-home-steps article span{font:600 11px var(--mono);color:#79510d}.sh-home-steps h3{font-size:19px;letter-spacing:-.025em;margin:3px 0 5px}.sh-home-steps p,.sh-home-season p:not(.sh-home-kicker){color:var(--muted);font-size:15px}.sh-home-season{display:grid;align-items:end;justify-items:start;gap:18px;padding:30px clamp(16px,4vw,44px);background:#e9e2d4}.sh-home-season p:not(.sh-home-kicker){max-width:445px}.sh-home-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 10px;align-items:center;padding:12px clamp(16px,4vw,44px);border-top:1px solid var(--line)}
+@media(min-width:690px){.sh-home .sh-home-hero{grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);align-items:center}.sh-home .sh-home-product{grid-template-columns:minmax(0,.83fr) minmax(0,1.17fr);align-items:center}.sh-home .sh-home-output{padding:20px 16px 38px;gap:15px}.sh-home .sh-home-steps{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}.sh-home .sh-home-steps article{border:0;padding:24px 0 29px}.sh-home .sh-home-season{grid-template-columns:minmax(0,1fr) auto}}
+@media(max-width:355px){.sh-home .sh-home-mast nav{gap:0 9px}.sh-home .sh-home-mast nav a{font-size:11px}.sh-home .sh-home-logo{font-size:15px}.sh-home .sh-home-hero h1{font-size:49px}}
+@media(min-width:690px){.sh-home .sh-home-hero h1{font-size:clamp(49px,6.5vw,82px)}}
+@media(max-width:355px){.sh-home .sh-home-mast{gap:8px}.sh-home .sh-home-mast nav{gap:0 7px;flex-wrap:nowrap}.sh-home .sh-home-mast nav a{white-space:nowrap;font-size:10.5px}.sh-home .sh-home-mast .sh-home-logo{gap:6px;font-size:14px}.sh-home .sh-home-mast .sh-home-logo i{width:12px;height:12px}.sh-home .sh-home-mast .sh-home-logo i:before{left:1px;top:4px;width:8px}}
 
-  .s .wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+.sh-home>header,.sh-home>section,.sh-home>footer{padding-left:max(24px,calc((100vw - 1192px)/2));padding-right:max(24px,calc((100vw - 1192px)/2))}.sh-home .sh-home-mast{padding-top:16px;padding-bottom:16px}.sh-home .sh-home-product{row-gap:24px}@media(max-width:380px){.sh-home>header,.sh-home>section,.sh-home>footer{padding-left:16px;padding-right:16px}}@media(min-width:690px){.sh-home .sh-home-product{column-gap:clamp(34px,6vw,90px)}}`;
 
-  .s .hero{padding:120px 0 90px;text-align:center}
-  .s .hero .mono-label{display:block;margin-bottom:40px}
-  .s .hero h1{font-size:clamp(64px,13vw,150px);line-height:.94;font-weight:300;font-style:italic;letter-spacing:-.01em}
-  .s .hero .sub{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-soft);margin-top:40px}
-  .s .hero .rule{width:60px;height:1px;background:var(--gold);margin:36px auto 0}
-
-  .s section{padding:80px 0 0}
-  .s .head{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--hairline);padding-top:14px;margin-bottom:44px}
-  .s .head .mono-label{color:var(--ink-soft)}
-
-  .s .board-row{display:flex;justify-content:center;gap:26px;margin-bottom:26px}
-  .s .slot{width:calc((100% - 52px)/3);max-width:340px}
-  @media (max-width:760px){.s .board-row{flex-direction:column;align-items:center;gap:34px;margin-bottom:34px}.s .slot{width:100%;max-width:420px}}
-  .s .frame{border:1px solid var(--hairline);aspect-ratio:4/5;display:flex;align-items:center;justify-content:center}
-  .s .frame span{font-style:italic;font-weight:300;font-size:26px;color:var(--ghost)}
-  .s .frame-meta{padding:14px 2px 0;display:flex;justify-content:space-between;align-items:baseline}
-  .s .frame-meta .t{font-style:italic;font-size:17px;color:var(--ghost)}
-  .s .frame-meta .m{font-family:"IBM Plex Mono",monospace;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft)}
-
-  .s .rows{border-top:1px solid var(--hairline)}
-  .s .row{display:flex;justify-content:space-between;align-items:baseline;gap:24px;padding:26px 0;border-bottom:1px solid var(--hairline)}
-  .s .row .k{font-size:clamp(22px,3vw,30px);font-weight:400;display:flex;align-items:baseline;gap:16px}
-  .s .row .k em{font-style:italic}
-  .s .row .k .n{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--gold);letter-spacing:.1em}
-  .s .row .k .d{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:16px;color:var(--ink-soft);margin-top:6px;font-style:normal}
-  .s .row .v{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.16em;color:var(--ink-soft);text-transform:uppercase;text-align:right;white-space:nowrap}
-  @media (max-width:760px){.s .row{flex-direction:column;gap:10px}.s .row .v{text-align:left}}
-  .s .example-link{display:inline-block;margin-top:30px;font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--gold);padding-bottom:5px}
-
-  .s .layer{padding:110px 0 0;text-align:center}
-  .s .layer h2{font-size:clamp(36px,6.5vw,64px);font-weight:300;font-style:italic;line-height:1.05;letter-spacing:-.01em;max-width:22ch;margin:34px auto 0}
-  .s .layer .mono-small{font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft);margin-top:30px;line-height:2.1}
-
-  .s .close{padding:140px 0 70px;text-align:center}
-  .s .close h2{font-size:clamp(44px,8vw,88px);font-weight:300;font-style:italic;line-height:1.02;letter-spacing:-.01em}
-  .s .cta{margin-top:44px;display:flex;flex-direction:column;align-items:center;gap:20px}
-  .s .cta .mono-label{color:var(--ink-soft)}
-  .s .cta a{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink);text-decoration:none;border:1px solid var(--hairline);border-radius:999px;padding:13px 26px}
-
-  .s footer{border-top:1px solid var(--hairline);margin-top:40px}
-  .s .foot-in{max-width:1120px;margin:0 auto;padding:24px 28px;display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
-  .s .foot-in .mono-label{color:var(--ink-soft)}
-`
-
-const wings = ['G.01', 'G.02', 'B1', 'B2', 'B3']
-
-export default function SeasonOne() {
-  return (
-    <main className="s">
-      <style>{CSS}</style>
-      <div className="grain" />
-
-      <nav>
-        <span className="wordmark">shwcase</span>
-        <div className="right">
-          {approvedCheckout() && <Link href="/studio" style={{fontSize: 12}}>Brand Deal Studio</Link>}
-          <span className="mono-label">season one · forming</span>
-          <span className="ring" />
-        </div>
-      </nav>
-
-      <div className="wrap">
-        <header className="hero">
-          <span className="mono-label">a stage for creators</span>
-          <h1>season one.</h1>
-          <div className="sub">the founding five · twenty spots</div>
-          <div className="rule" />
-        </header>
-
-        <section>
-          <div className="head">
-            <span className="mono-label">the board</span>
-            <span className="mono-label">0 of 5 shown</span>
-          </div>
-          <div className="board-row">
-            {wings.slice(0, 3).map((w) => (
-              <div className="slot" key={w}>
-                <div className="frame">
-                  <span>to be shown.</span>
-                </div>
-                <div className="frame-meta">
-                  <span className="t">wing {w}</span>
-                  <span className="m">to be shown</span>
-                </div>
-              </div>
-            ))}
-          </div>
-          <div className="board-row">
-            {wings.slice(3).map((w) => (
-              <div className="slot" key={w}>
-                <div className="frame">
-                  <span>to be shown.</span>
-                </div>
-                <div className="frame-meta">
-                  <span className="t">wing {w}</span>
-                  <span className="m">to be shown</span>
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <section>
-          <div className="head">
-            <span className="mono-label">how it works</span>
-            <span className="mono-label">for creators</span>
-          </div>
-          <div className="rows">
-            <div className="row">
-              <div className="k">
-                <span className="n">01</span>
-                <span>
-                  <em>apply.</em>
-                  <span className="d">free, and open to anyone with a body of work.</span>
-                </span>
-              </div>
-              <div className="v">free</div>
-            </div>
-            <div className="row">
-              <div className="k">
-                <span className="n">02</span>
-                <span>
-                  the <em>spot.</em>
-                  <span className="d">a numbered place in the season class. twenty per season; the founding five show free.</span>
-                </span>
-              </div>
-              <div className="v">$20 / season</div>
-            </div>
-            <div className="row">
-              <div className="k">
-                <span className="n">03</span>
-                <span>
-                  the <em>score.</em>
-                  <span className="d">earned in public. every point has provenance.</span>
-                </span>
-              </div>
-              <div className="v">shwcase score</div>
-            </div>
-          </div>
-          <Link href="/example" className="example-link">
-            see an example profile →
-          </Link>
-        </section>
-
-        <section className="layer">
-          <span className="mono-label">between exhibits · the process layer</span>
-          <h2>a look into the lives of creators.</h2>
-          <div className="mono-small">
-            formal exhibits, plus weekly process drops.
-            <br />
-            the studio, the work, the week.
-          </div>
-        </section>
-
-        <div className="close">
-          <h2>this season is forming.</h2>
-          <div className="cta">
-            <span className="mono-label">applications · opening with season one</span>
-            <a href="https://tally.so/r/BE74J7" target="_blank" rel="noopener noreferrer">
-              get notified ↗
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <footer>
-          {approvedCheckout() && <div className="foot-in"><a href="https://www.instagram.com/shwcase.app/" target="_blank" rel="noopener noreferrer" className="mono-label">Instagram ↗</a><a href="https://www.tiktok.com/@shwcase.app" target="_blank" rel="noopener noreferrer" className="mono-label">TikTok ↗</a></div>}
-        <div className="foot-in">
-          <span className="mono-label">shwcase</span>
-          <span className="mono-label">recollections from around the world.</span>
-        </div>
-      </footer>
-    </main>
-  )
+const workflow = [
+  ['01','Pitch the idea','Show the brand the work you’d make, on one editable page.'],
+  ['02','Price the work','Know your own cost floor. Put only the client’s scope and price on the quote.'],
+  ['03','Run the deal','Track scope approval, delivery, invoicing, and payment.'],
+];
+const paths={product:'/studio',season:'https://tally.so/r/BE74J7',instagram:'https://www.instagram.com/shwcase.app/',tiktok:'https://www.tiktok.com/@shwcase.app'};
+function ArrowLink({href,children,primary=false}:{href:string;children:React.ReactNode;primary?:boolean}) {
+  const outbound=href.startsWith('https:');
+  return <a className={`sh-home-action ${primary?'sh-home-action-main':''}`} href={href} target={outbound?'_blank':undefined} rel={outbound?'noopener noreferrer':undefined}>{children}</a>;
 }
+export default function Home(){return <><style>{CSS}</style><main className="sh-home" id="top">
+  <header className="sh-home-mast"><a className="sh-home-logo" href="#top" aria-label="SHWCASE home"><i aria-hidden="true"/>SHWCASE</a><nav aria-label="Main navigation"><a href="#tools">Creator tools</a><a href="#season">Season One</a></nav></header>
+  <section className="sh-home-hero" aria-labelledby="hero-title">
+    <div className="sh-home-herotext">
+      <p className="sh-home-kicker"><i/> BUSINESS TOOLS FOR INDEPENDENT CREATORS</p>
+      <h1 id="hero-title">Good work.<br/><em>Better deals.</em></h1>
+      <p className="sh-home-deck">Practical tools to pitch brands, price your work, and run the deal from first DM to final payment.</p>
+      <ArrowLink href="#tools" primary>Explore Brand Deal Studio</ArrowLink>
+    </div>
+    <figure className="sh-home-herofigure"><div className="sh-home-photo"><img src={cherry} alt="A cold cherry soda can with ice and cherries, lit deep red"/><span>01 / PITCH EXAMPLE</span></div><figcaption><span>CHERRY AFTER DARK</span><span>FICTIONAL CAMPAIGN</span></figcaption></figure>
+  </section>
+  <section className="sh-home-product" id="tools" aria-labelledby="tools-title">
+    <div className="sh-home-product-copy"><p className="sh-home-kicker"><i/> THE FIRST SHWCASE TOOL</p><h2 id="tools-title">Brand Deal<br/>Studio.</h2><p>Turn one real brand conversation into a pitch, a clean client quote, and a plan for what happens next.</p><div className="sh-home-price"><strong>$29 USD</strong><span>One-time download</span></div><ArrowLink href={paths.product} primary>Get Brand Deal Studio</ArrowLink></div>
+    <div className="sh-home-output" aria-label="Two sample files from Brand Deal Studio"><img src={pitch} alt="The dark, one-page Cherry After Dark example campaign proposal"/><img src={quote} alt="The separate client quote, with the proposed work and a $375 fictional total"/><span>FIG. 01 / PITCH + CLIENT QUOTE</span></div>
+  </section>
+  <section className="sh-home-steps" aria-label="What the studio helps you do">{workflow.map(([n,title,detail])=><article key={n}><span>{n}</span><h3>{title}</h3><p>{detail}</p></article>)}</section>
+  <section id="season" className="sh-home-season" aria-labelledby="season-title"><div><p className="sh-home-kicker"><i/> SHWCASE / SEASON ONE</p><h2 id="season-title">A stage for creators.</h2><p>Season One is a separate project about the people behind the work. Get notified when there’s more to see.</p></div><ArrowLink href={paths.season}>Get Season One updates</ArrowLink></section>
+  <footer className="sh-home-foot"><a className="sh-home-logo" href="#top"><i aria-hidden="true"/>SHWCASE</a><div><a href={paths.instagram} target="_blank" rel="noopener noreferrer">Instagram</a><a href={paths.tiktok} target="_blank" rel="noopener noreferrer">TikTok</a></div></footer>
+</main></>}
