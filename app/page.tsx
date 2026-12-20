@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { approvedCheckout } from './studio/checkout'
 
 const CSS = `
   .s{--bone:#F2EFE7;--ink:#10161C;--ink-soft:rgba(16,22,28,.56);--hairline:rgba(16,22,28,.14);--gold:#B7A681;--ghost:rgba(16,22,28,.30)}
@@ -71,6 +72,7 @@ export default function SeasonOne() {
       <nav>
         <span className="wordmark">shwcase</span>
         <div className="right">
+          {approvedCheckout() && <Link href="/studio" style={{fontSize: 12}}>Brand Deal Studio</Link>}
           <span className="mono-label">season one · forming</span>
           <span className="ring" />
         </div>
@@ -181,6 +183,7 @@ export default function SeasonOne() {
       </div>
 
       <footer>
+          {approvedCheckout() && <div className="foot-in"><a href="https://www.instagram.com/shwcase.app/" target="_blank" rel="noopener noreferrer" className="mono-label">Instagram ↗</a><a href="https://www.tiktok.com/@shwcase.app" target="_blank" rel="noopener noreferrer" className="mono-label">TikTok ↗</a></div>}
         <div className="foot-in">
           <span className="mono-label">shwcase</span>
           <span className="mono-label">recollections from around the world.</span>
