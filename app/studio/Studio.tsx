@@ -4,6 +4,7 @@ const items = [
   ['01','Pitch Page','Lead with the idea. Show two relevant pieces of work and give the brand one clear next step.','EDITABLE PPTX'],
   ['02','Deal Workbook','Work out what the job costs you, then build a separate client quote for production, usage and extras.','EDITABLE XLSX'],
   ['03','Deal Tracker','Keep approval, delivery, invoice and payment in view. It’s already a tab in the workbook.','IN THE WORKBOOK'],
+  ['04','Rights Negotiation','Read the brand’s rights request, decide what to ask back, and log when each agreed use ends or comes up for renewal.','FIELD GUIDE PDF + EDITABLE XLSX'],
 ]
 
 export function Studio({ hero, buyUrl }: { hero: string; buyUrl?: string }) {
@@ -21,9 +22,9 @@ export function Studio({ hero, buyUrl }: { hero: string; buyUrl?: string }) {
     <section className="bd-section bd-scope"><div><div className="bd-over bd-gold">03 / THE QUOTE</div><h2>Show the work.<br/>Keep your floor private.</h2><p>You set your rates. The workbook separates the price of making the content from additional rights. Export only the client quote, not your internal numbers.</p></div>
       <figure className="bd-quote"><div className="bd-over">EXAMPLE QUOTE / USD</div><dl><div><dt>18-second vertical edit</dt><dd>$375</dd></div><div><dt>30 days organic use</dt><dd>Included</dd></div><div><dt>Paid ads</dt><dd>To discuss</dd></div><div><dt>Exclusivity</dt><dd>To discuss</dd></div></dl><figcaption>Fictional deal. These aren’t suggested rates.</figcaption></figure></section>
     <section className="bd-section bd-questions"><div className="bd-over bd-gold">04 / GOOD TO KNOW</div><h2>Before you start.</h2>
-      <details><summary>What do I download?</summary><p>Two PowerPoint files and two Excel workbooks, one blank and one filled example for each, plus a short PDF guide. No ongoing subscription.</p></details>
+      <details><summary>What do I download?</summary><p>Two PowerPoint files and two Excel workbooks, one blank and one filled example for each, plus a quick-start PDF, a Rights Negotiation Field Guide, and an editable Rights Dates Log. No ongoing subscription.</p></details>
       <details><summary>Do I have to send anything through SHWCASE?</summary><p>No. Edit the files, export the pitch and client quote as PDFs, and send them yourself. You choose what a brand sees.</p></details>
-      <details><summary>Is this a contract or a rate calculator?</summary><p>It’s a pitch and quoting toolkit. It calculates a cost floor from your own inputs. It doesn’t tell you what a brand will pay or replace an agreement.</p></details>
+      <details><summary>Is this a contract or a rate calculator?</summary><p>It’s a pitch and quoting toolkit. It calculates a cost floor from your own inputs. It doesn’t tell you what a brand will pay or replace an agreement. The rights guide is educational, not legal advice.</p></details>
     </section>
     <footer className="bd-footer"><a className="bd-word" href="/" aria-label="SHWCASE home">shwcase</a><div><a href="https://www.instagram.com/shwcase.app/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://www.tiktok.com/@shwcase.app" target="_blank" rel="noopener noreferrer">TikTok</a></div></footer>
   </main>
